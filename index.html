@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WM-LAN: Test-Time Adaptation of World Models through Latent Refinement</title>
+  <meta name="description" content="WM-LAN: Test-Time Adaptation of World Models through Latent Refinement.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>WM-LAN</h1>
+    <h2>Test-Time Adaptation of World Models<br>through Latent Refinement</h2>
+
+    <p class="authors">
+      <span>Ankit Bhattarai<sup>1*</sup></span>
+      <span>Matthew V. Macfarlane<sup>2*</sup></span>
+      <span>Clément Bonnet<sup>2</sup></span>
+      <span>Florian Fischer<sup>1</sup></span>
+      <span>Per Ola Kristensson<sup>1</sup></span>
+    </p>
+    <p class="affils">
+      <sup>1</sup>University of Cambridge &nbsp;·&nbsp; <sup>2</sup>After Labs<br>
+      <sup>*</sup>Equal Contribution
+    </p>
+
+    <nav class="links">
+      <a href="https://openreview.net/pdf?id=QEvaXgizsm" class="btn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h6.5L13 4.5V15H3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 1v3.5H13Z"/></svg>Paper</a>
+      <a href="#" class="btn disabled"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>Code (soon)</a>
+      <a href="#bibtex" class="btn">BibTeX</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="abstract">
+      <h3>Abstract</h3>
+      <p>General agents that act in the real world need to adapt to environments they have never seen before. World models are a promising architecture for the core of a general agent, which it can use to plan, predict the consequences of its actions, and learn. However, world models are only useful when they are accurate. When entering unseen environments, agents must continually adapt their world models on the fly in a sample-efficient manner. Amortised inference produces a context estimate in a single forward pass, but the estimate is fixed once training ends and degrades out-of-distribution (OOD), with no way to spend more compute to improve it. We propose the World-Model Latent Adaptation Network (WM-LAN), which adapts a world model at test time through latent refinement. WM-LAN uses an encoder-decoder architecture and adapts by searching the latent space for the representation that, when decoded, best explains all transitions seen so far. The search requires no reward, labels, or parameter updates. On CartPole and Walker with unseen gravity and actuator strength, we show that amortisation error can account for a large portion of the OOD error of an encoder-decoder world model. Refinement from 32 transitions removes 51-76% of the OOD one-step error, and with more observations it matches a separate model which has access to the ground-truth context. On CartPole, the benefit of refinement grows with planning horizon: compounding error in the amortised model makes long-horizon planning worse than not planning at all, whereas planning through the refined model yields the largest gains over the policy acting alone.</p>
+    </section>
+
+    <section id="method">
+      <h3>Method</h3>
+      <figure class="figure">
+        <a href="diagram.pdf"><img src="diagram.png" alt="WM-LAN overview: an encoder infers an initial latent z0 from observed transitions (amortised context inference); the latent is refined by gradient descent through a frozen decoder to minimise prediction loss on those transitions (refinement); the refined latent zR conditions the decoder to predict the next state for new queries (world modelling)."></a>
+      </figure>
+    </section>
+
+    <section id="results">
+      <h3>Results</h3>
+      <div class="placeholder">Results coming soon</div>
+    </section>
+
+    <section id="bibtex">
+      <h3>BibTeX</h3>
+      <pre><code>@inproceedings{bhattarai2026wmlan,
+  title     = {{WM}-{LAN}: Test-Time Adaptation of World Models through Latent Refinement},
+  author    = {Ankit Bhattarai and Matthew V Macfarlane and Clement Bonnet and Florian Fischer and Per Ola Kristensson},
+  booktitle = {NeurIPS 2026 Workshop on Continual World Models},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=QEvaXgizsm}
+}</code></pre>
+    </section>
+  </main>
+
+  <footer>© 2026 WM-LAN authors</footer>
+</body>
+</html>
