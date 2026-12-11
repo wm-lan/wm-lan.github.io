@@ -44,10 +44,33 @@
       </figure>
     </section>
 
-    <!-- <section id="results">
+    <section id="results">
       <h3>Results</h3>
-      <div class="placeholder">Results coming soon</div>
-    </section> -->
+      <div class="carousel" aria-roledescription="carousel" aria-label="Results figures" tabindex="0">
+        <figure class="figure slide" aria-roledescription="slide" aria-label="1 of 4">
+          <a href="f32_across_steps.pdf"><img src="f32_across_steps.png" alt="One-step prediction error against number of refinement gradient steps on Cartpole, Walker, Fish, Ball-in-Cup and Quadruped, comparing WM-LAN, In-Context TTT, Decoder-Only TTT and Oracle Refinement."></a>
+          <figcaption>2D-OOD one-step prediction error across adaptation steps for different test-time adaptation methods.</figcaption>
+        </figure>
+        <figure class="figure slide" hidden aria-roledescription="slide" aria-label="2 of 4">
+          <a href="context_size_sweep.pdf"><img src="context_size_sweep.png" alt="One-step prediction error against context size on five environments, comparing Amortised, In-context default, Refinement, In-Context TTT, Decoder-Only TTT and Oracle Refinement."></a>
+          <figcaption>2D-OOD one-step prediction error of the default/amortised world models against the adapted versions across different context sizes. The adapted variants utilise 200 gradient steps before making the predictions.</figcaption>
+        </figure>
+        <figure class="figure slide" hidden aria-roledescription="slide" aria-label="3 of 4">
+          <a href="ft_normalised_improvement_rliable_fig.pdf"><img src="ft_normalised_improvement_rliable_fig.png" alt="Normalised improvement on in-distribution, 1D-OOD and 2D-OOD settings across five environments for Amortised, Refine(32) and Refine(Full), relative to Oracle and Base Policy."></a>
+          <figcaption>
+            Comparison of rewards obtained from policies fine-tuned with amortised vs refined world models. </figcaption>
+        </figure>
+        <figure class="figure slide" hidden aria-roledescription="slide" aria-label="4 of 4">
+          <a href="plan_normalised_improvement.pdf"><img src="plan_normalised_improvement.png" alt="Normalised return on in-distribution, 1D-OOD and 2D-OOD settings for Cartpole, Walker and Quadruped, comparing Amortised, Refine(32) and Refine(Full) against Oracle."></a>
+          <figcaption>Comparison of rewards obtained when planning with the amortised vs refined world models.</figcaption>
+        </figure>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-dir="-1" aria-label="Previous figure">&#8592;</button>
+          <div class="carousel-dots" role="tablist"></div>
+          <button type="button" class="carousel-btn" data-dir="1" aria-label="Next figure">&#8594;</button>
+        </div>
+      </div>
+    </section>
 
     <section id="bibtex">
       <h3>BibTeX</h3>
@@ -62,5 +85,35 @@
   </main>
 
   <footer>© 2026 WM-LAN authors</footer>
+  <script>
+    document.querySelectorAll('.carousel').forEach(function (c) {
+      var slides = c.querySelectorAll('.slide');
+      var dots = c.querySelector('.carousel-dots');
+      var i = 0;
+      slides.forEach(function (_, n) {
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'carousel-dot';
+        d.setAttribute('aria-label', 'Show figure ' + (n + 1));
+        d.addEventListener('click', function () { show(n); });
+        dots.appendChild(d);
+      });
+      function show(n) {
+        i = (n + slides.length) % slides.length;
+        slides.forEach(function (s, k) { s.hidden = k !== i; });
+        dots.querySelectorAll('.carousel-dot').forEach(function (d, k) {
+          d.setAttribute('aria-current', k === i ? 'true' : 'false');
+        });
+      }
+      c.querySelectorAll('.carousel-btn').forEach(function (b) {
+        b.addEventListener('click', function () { show(i + Number(b.dataset.dir)); });
+      });
+      c.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(i - 1);
+        if (e.key === 'ArrowRight') show(i + 1);
+      });
+      show(0);
+    });
+  </script>
 </body>
 </html>

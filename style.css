@@ -20,4 +20,15 @@ pre { background:var(--soft); padding:1rem; border-radius:8px; overflow-x:auto; 
 footer { text-align:center; color:var(--muted); padding:2rem 1rem; font-size:.9rem; }
 .figure { margin:0; }
 .figure img { display:block; width:100%; height:auto; }
+.figure figcaption { margin-top:.6rem; color:var(--muted); font-size:.9rem; line-height:1.5; }
+.figure figcaption:empty { display:none; }
 .btn .icon { width:1.05em; height:1.05em; fill:currentColor; flex:none; }
+.carousel { outline:none; }
+.carousel .slide img { background:#fff; border-radius:6px; }
+.carousel-controls { display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:1rem; }
+.carousel-btn { width:2.4rem; height:2.4rem; border:none; border-radius:50%; background:var(--accent); color:#fff; font-size:1.1rem; cursor:pointer; }
+.carousel-btn:hover { filter:brightness(1.1); }
+.carousel-dots { display:flex; gap:.5rem; }
+.carousel-dot { width:.7rem; height:.7rem; padding:0; border:none; border-radius:50%; background:var(--muted); opacity:.4; cursor:pointer; }
+.carousel-dot[aria-current="true"] { background:var(--accent); opacity:1; }
+.carousel:focus-visible .carousel-controls { outline:2px solid var(--accent); outline-offset:4px; border-radius:999px; }
